@@ -1,107 +1,205 @@
 
 <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apache Hadoop 3.5.0 Project</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #253047;
-        }
-        header {
-            background: #142d4e;
-            color: white;
-            padding: 55px 20px;
-            text-align: center;
-        }
-        header h1 { font-size: 34px; }
-        main {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-        section {
-            background: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-        }
-        h2 { color: #1769aa; }
-        li { margin: 12px 0; }
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #64748b;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetailPulse | Big Data Analytics</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#202b3c}
+header{background:#142d4e;color:white;padding:28px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#c5d3e5}
+.status{background:#174e3c;padding:9px 14px;border-radius:20px;font-size:13px}
+main{max-width:1250px;margin:30px auto;padding:0 22px}
+.intro{margin-bottom:25px}
+.intro h2{margin-bottom:7px}
+.intro p{color:#667085}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-bottom:24px}
+.card,.panel{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 15px #1b2b4510}
+.card p{color:#687589;margin:0 0 12px;font-size:14px}
+.card h2{margin:0;font-size:25px;color:#1769aa}
+.panel{margin-bottom:22px}
+.panel h3{margin-top:0}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chart-box{height:340px;position:relative}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #edf0f4}
+th{color:#526176;font-size:13px;background:#f8fafc}
+.search{padding:11px;border:1px solid #d8dfeb;border-radius:8px;width:100%;max-width:320px;margin-bottom:15px}
+footer{text-align:center;padding:25px;color:#738096}
+.note{font-size:13px;color:#687589}
+@media(max-width:750px){.charts{grid-template-columns:1fr}.chart-box{height:300px}header{padding:24px}}
+</style>
 </head>
 <body>
-    <header>
-        <h1>Apache Hadoop 3.5.0</h1>
-        <p>Installation and Configuration Using Ubuntu WSL2</p>
-    </header>
 
-    <main>
-        <section>
-            <h2>Project Overview</h2>
-            <p>
-                This project demonstrates the installation and
-                configuration of Apache Hadoop 3.5.0 in an
-                Ubuntu environment using Windows Subsystem
-                for Linux (WSL2).
-            </p>
-        </section>
+<header>
+<div>
+<h1>RetailPulse</h1>
+<p>Retail Sales Big Data Analytics | Apache Hadoop 3.5.0</p>
+</div>
+<div class="status">● Hadoop MapReduce Analysis Completed</div>
+</header>
 
-        <section>
-            <h2>Technologies Used</h2>
-            <ul>
-                <li>Apache Hadoop 3.5.0</li>
-                <li>Java JDK 17</li>
-                <li>Ubuntu WSL2</li>
-                <li>SSH</li>
-            </ul>
-        </section>
+<main>
+<div class="intro">
+<h2>Retail Sales Dashboard</h2>
+<p>Explore international retail revenue generated from 541,909 transaction records.</p>
+</div>
 
-        <section>
-            <h2>Installation Steps</h2>
-            <ol>
-                <li>Installed Java JDK 17.</li>
-                <li>Downloaded and configured Hadoop 3.5.0.</li>
-                <li>Configured Hadoop environment variables.</li>
-                <li>Configured HDFS XML files.</li>
-                <li>Enabled passwordless SSH.</li>
-                <li>Formatted the NameNode.</li>
-                <li>Started HDFS services successfully.</li>
-            </ol>
-        </section>
+<div class="cards">
+<div class="card">
+<p>Total Sales Revenue</p>
+<h2 id="totalRevenue">Loading...</h2>
+</div>
+<div class="card">
+<p>Countries Analysed</p>
+<h2 id="countryCount">Loading...</h2>
+</div>
+<div class="card">
+<p>Highest Revenue Country</p>
+<h2 id="topCountry">Loading...</h2>
+</div>
+<div class="card">
+<p>Transactions in Dataset</p>
+<h2>541,909</h2>
+</div>
+</div>
 
-        <section>
-            <h2>HDFS Components</h2>
-            <ul>
-                <li>NameNode – Manages filesystem metadata.</li>
-                <li>DataNode – Stores HDFS data blocks.</li>
-                <li>SecondaryNameNode – Creates metadata checkpoints.</li>
-            </ul>
-            <p><strong>Status:</strong> HDFS services successfully started.</p>
-        </section>
+<div class="charts">
+<div class="panel">
+<h3>Top 10 Countries by Revenue</h3>
+<div class="chart-box"><canvas id="revenueChart"></canvas></div>
+</div>
+<div class="panel">
+<h3>Revenue Distribution</h3>
+<div class="chart-box"><canvas id="distributionChart"></canvas></div>
+</div>
+</div>
 
-        <section>
-            <h2>Hadoop Configuration</h2>
-            <ul>
-                <li>core-site.xml</li>
-                <li>hdfs-site.xml</li>
-                <li>mapred-site.xml</li>
-                <li>yarn-site.xml</li>
-            </ul>
-        </section>
-    </main>
+<div class="panel">
+<h3>Country-wise Revenue Analysis</h3>
+<input class="search" id="search" placeholder="Search country..." oninput="renderTable()">
+<table>
+<thead><tr><th>Rank</th><th>Country</th><th>Revenue (£)</th></tr></thead>
+<tbody id="revenueTable"></tbody>
+</table>
+<p class="note" id="tableStatus"></p>
+</div>
 
-    <footer>
-        Apache Hadoop 3.5.0 | Academic Project
-    </footer>
+<div class="panel">
+<h3>About the Big Data Project</h3>
+<p>This project analyses the UCI Online Retail dataset using Apache Hadoop 3.5.0 and Hadoop MapReduce.</p>
+<ul>
+<li><b>Data storage:</b> Hadoop Distributed File System (HDFS)</li>
+<li><b>Processing:</b> Hadoop Streaming MapReduce</li>
+<li><b>Mapper:</b> Calculates transaction revenue using quantity × unit price.</li>
+<li><b>Reducer:</b> Aggregates revenue by country.</li>
+<li><b>Visualization:</b> JavaScript and Chart.js</li>
+</ul>
+<p class="note">Revenue represents sales value, not profit. Results are based on the Hadoop MapReduce output.</p>
+</div>
+</main>
+
+<footer>RetailPulse | Big Data Analysis Academic Project | Apache Hadoop 3.5.0</footer>
+
+<script>
+let countryData = [];
+
+const money = value => "£" + value.toLocaleString("en-GB", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+});
+
+async function loadData() {
+    try {
+        const response = await fetch("./results/country_revenue.json");
+        if (!response.ok) throw new Error("Could not load the JSON file");
+
+        countryData = await response.json();
+        countryData.sort((a,b) => b.revenue - a.revenue);
+
+        const total = countryData.reduce((sum,item) => sum + item.revenue,0);
+
+        document.getElementById("totalRevenue").textContent = money(total);
+        document.getElementById("countryCount").textContent = countryData.length;
+        document.getElementById("topCountry").textContent = countryData[0].country;
+
+        createCharts();
+        renderTable();
+    } catch(error) {
+        document.getElementById("totalRevenue").textContent = "Data unavailable";
+        document.getElementById("countryCount").textContent = "--";
+        document.getElementById("topCountry").textContent = "--";
+        document.getElementById("revenueTable").innerHTML =
+            `<tr><td colspan="3">Unable to load results. Check results/country_revenue.json.</td></tr>`;
+        console.error(error);
+    }
+}
+
+function createCharts() {
+    const top10 = countryData.slice(0,10);
+    new Chart(document.getElementById("revenueChart"), {
+        type:"bar",
+        data:{
+            labels:top10.map(x=>x.country),
+            datasets:[{
+                label:"Revenue (£)",
+                data:top10.map(x=>x.revenue),
+                backgroundColor:"#2475c5",
+                borderRadius:5
+            }]
+        },
+        options:{
+            indexAxis:"y",
+            responsive:true,
+            maintainAspectRatio:false,
+            plugins:{legend:{display:false}},
+            scales:{x:{ticks:{callback:value=>"£"+value.toLocaleString()}}}
+        }
+    });
+
+    new Chart(document.getElementById("distributionChart"), {
+        type:"doughnut",
+        data:{
+            labels:top10.map(x=>x.country),
+            datasets:[{
+                data:top10.map(x=>x.revenue),
+                backgroundColor:[
+                    "#1769aa","#38a3a5","#f4a261","#e76f51","#7b61a8",
+                    "#5b8e7d","#d4a72c","#577590","#bc6c25","#8d99ae"
+                ]
+            }]
+        },
+        options:{responsive:true,maintainAspectRatio:false}
+    });
+}
+
+function renderTable() {
+    const query = document.getElementById("search").value.toLowerCase();
+    const filtered = countryData.filter(x=>x.country.toLowerCase().includes(query));
+
+    document.getElementById("revenueTable").innerHTML =
+        filtered.map(item=>{
+            const rank = countryData.indexOf(item)+1;
+            return `<tr>
+                <td>${rank}</td>
+                <td>${item.country}</td>
+                <td>${money(item.revenue)}</td>
+            </tr>`;
+        }).join("");
+
+    document.getElementById("tableStatus").textContent =
+        `Showing ${filtered.length} of ${countryData.length} countries`;
+}
+
+loadData();
+</script>
 </body>
 </html>
+
